@@ -225,6 +225,7 @@ a:has(.logo) {
     display: block;
     height: 30px;
     padding: 5px;
+    padding-right: 0;
     padding-left: 42px;
     background-repeat: no-repeat;
     text-decoration: none;
@@ -292,7 +293,7 @@ a:has(.logo) {
     align-items: center;
 }
 
-.skill-item_html {
+/* .skill-item_html {
     background-image: url("../img/html.svg");
 }
 
@@ -329,7 +330,7 @@ a:has(.logo) {
 
 .skill-item_japan {
     background-image: url("../img/japan.svg");
-}
+} */
 
 .skills h2 {
     margin: 0;
