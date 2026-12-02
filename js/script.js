@@ -1,3 +1,20 @@
+const skillList = document.querySelector(".skill-list");
+const sortBtnsBlock = document.querySelector(".skills-sort");
+const nav = document.querySelector(".main-nav");
+const navBtn = document.querySelector(".nav-btn");
+
+function getComparer(prop) {
+  return function (a, b) {
+    if (a[prop] < b[prop]) {
+      return -1;
+    }
+    if (a[prop] > b[prop]) {
+      return 1;
+    }
+    return 0;
+  };
+}
+
 const skills = {
   data: [
     {
@@ -62,7 +79,11 @@ const skills = {
     },
   ],
 
+   sortMode: null,
+
   generateList(parentElement) {
+    parentElement.innerHTML = "";
+
     this.data.forEach((skill) => {
       const dt = document.createElement("dt");
       const dd = document.createElement("dd");
@@ -81,7 +102,63 @@ const skills = {
       parentElement.append(dt, dd);
     });
   },
+  sortList(type) {
+    if (this.sortMode !== type) {
+      if (type === "name") {
+        this.data.sort(getComparer("title"));
+        console.log("отсортировали данные по имени");
+      } else if (type === "level") {
+        this.data.sort(getComparer("level"));
+        console.log("отсортировали данные по уровню");
+      }
+      this.sortMode = type;
+    } else {
+      this.data.reverse();
+      console.log("инвертировали порядок сортировки");
+    }
+
+    this.generateList(skillList);
+  },
 };
 
-const skillList = document.querySelector(".skill-list");
+const menu = {
+  open() {
+    nav.classList.remove("main-nav_closed");
+    navBtn.classList.remove("nav-btn_open");
+    navBtn.classList.add("nav-btn_close");
+    navBtn.innerHTML = '<span class="visually-hidden">Закрыть меню</span>';
+  },
+  close() {
+    nav.classList.add("main-nav_closed");
+    navBtn.classList.remove("nav-btn_close");
+    navBtn.classList.add("nav-btn_open");
+    navBtn.innerHTML = '<span class="visually-hidden">Открыть меню</span>';
+  },
+};
+
 skills.generateList(skillList);
+menu.close();
+
+sortBtnsBlock.addEventListener("click", (e) => {
+  let target = e.target;
+  if (target.nodeName === "BUTTON") {
+    switch (target.dataset.type) {
+      case "name":
+        skills.sortList("name");
+        break;
+      case "level":
+        skills.sortList("level");
+        break;
+      default:
+        console.log("неизвестная кнопка");
+    }
+  }
+});
+
+navBtn.addEventListener("click", (e) => {
+  if (e.currentTarget.classList.contains("nav-btn_open")) {
+    menu.open();
+  } else {
+    menu.close();
+  }
+});

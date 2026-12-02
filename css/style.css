@@ -502,6 +502,10 @@ section, .main-header {
         background-image: url("../img/Property 1=burger.svg");
     }
 
+    .main-nav_closed {
+        display: none;
+    }
+
     .contact {
         margin-bottom: 20px;
     }
